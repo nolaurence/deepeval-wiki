@@ -42,3 +42,13 @@ https://<用户名>.github.io/deepeval-wiki/
 ```
 
 也可以把构建产物 `.vitepress/dist/` 部署到 Vercel、Netlify 或任意静态服务器。
+
+### Vercel
+
+导入仓库时保持默认设置即可。`vercel.json` 会指定：
+
+- 安装命令：`npm ci`
+- 构建命令：`npm run sync && npm run docs:build`
+- 输出目录：`.vitepress/dist`
+
+如果 Vercel 项目是在配置文件添加前创建的，请在 **Settings → Build and Deployment** 中把 Output Directory 改为 `.vitepress/dist`，然后重新部署。

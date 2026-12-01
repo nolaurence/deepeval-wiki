@@ -7,6 +7,8 @@ node_modules/
 /wiki-index.md
 /toc.yaml
 _reports/
+!content/_reports/
+!content/_reports/**
 /0*.md
 /wiki/
 /wiki-nav.generated.ts
