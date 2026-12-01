@@ -1,0 +1,12 @@
+node_modules/
+.vitepress/cache/
+.vitepress/dist/
+.vitepress/config.local.ts
+*.tsbuildinfo
+/index.md
+/wiki-index.md
+/toc.yaml
+_reports/
+/0*.md
+/wiki/
+/wiki-nav.generated.ts

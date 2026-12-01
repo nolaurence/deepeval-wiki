@@ -1,0 +1,313 @@
+project:
+  name: "DeepEval"
+  description: "面向大语言模型应用、智能体与多轮对话的开源评估框架。"
+  language: "zh-CN"
+  repo_base_url: "https://github.com/confident-ai/deepeval/blob"
+  ref_commit_hash: "125713992704a3c556166c72aae71298326a30e8"
+  updated_at: "2026-12-01"
+pages:
+  - id: deepeval_01_overview
+    title: "项目概览"
+    filename: "01_overview.md"
+    description: "定位、能力边界、核心概念与阅读路线"
+    source_files: ["README.md", "pyproject.toml", "deepeval/__init__.py"]
+    sections:
+      - id: deepeval_01_overview_introduction
+        title: "DeepEval 是什么"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+      - id: deepeval_01_overview_capabilities
+        title: "核心能力与适用场景"
+        autogen: true
+        diagrams_needed: true
+        diagram_types: ["flowchart"]
+      - id: deepeval_01_overview_concepts
+        title: "核心概念"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+      - id: deepeval_01_overview_reading
+        title: "阅读路线"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+    related_pages: [deepeval_02_architecture, deepeval_03_getting_started, deepeval_04_evaluation_engine]
+  - id: deepeval_02_architecture
+    title: "系统架构"
+    filename: "02_architecture.md"
+    description: "模块分层、公共入口、配置与执行器协作"
+    source_files: ["deepeval/__init__.py", "deepeval/evaluate/evaluate.py", "deepeval/evaluate/configs.py"]
+    sections:
+      - id: deepeval_02_architecture_layers
+        title: "分层架构"
+        autogen: true
+        diagrams_needed: true
+        diagram_types: ["flowchart"]
+      - id: deepeval_02_architecture_entrypoints
+        title: "公共 API 与延迟导出"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+      - id: deepeval_02_architecture_execution
+        title: "执行模型"
+        autogen: true
+        diagrams_needed: true
+        diagram_types: ["flowchart"]
+      - id: deepeval_02_architecture_boundaries
+        title: "模块边界与设计取舍"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+    related_pages: [deepeval_04_evaluation_engine, deepeval_05_metrics, deepeval_06_test_case_and_results]
+  - id: deepeval_03_getting_started
+    title: "安装与快速开始"
+    filename: "03_getting-started.md"
+    description: "安装、凭据、最小评估示例和 CLI"
+    source_files: ["README.md", "pyproject.toml", ".env.example", "deepeval/cli/main.py"]
+    sections:
+      - id: deepeval_03_getting_started_install
+        title: "安装与版本要求"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+      - id: deepeval_03_getting_started_credentials
+        title: "模型凭据与配置"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+      - id: deepeval_03_getting_started_first_eval
+        title: "第一个评估"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+      - id: deepeval_03_getting_started_cli
+        title: "命令行入口"
+        autogen: true
+        diagrams_needed: true
+        diagram_types: ["flowchart"]
+    related_pages: [deepeval_04_evaluation_engine, deepeval_05_metrics, deepeval_09_config_and_cli]
+  - id: deepeval_04_evaluation_engine
+    title: "评估执行引擎"
+    filename: "04_evaluation-engine.md"
+    description: "evaluate、assert_test、同步异步执行、缓存与错误策略"
+    source_files: ["deepeval/evaluate/evaluate.py", "deepeval/evaluate/execute/e2e.py", "deepeval/evaluate/execute/agentic.py", "deepeval/evaluate/configs.py"]
+    sections:
+      - id: deepeval_04_evaluation_engine_entry
+        title: "evaluate 与 assert_test"
+        autogen: true
+        diagrams_needed: true
+        diagram_types: ["sequence"]
+      - id: deepeval_04_evaluation_engine_sync_async
+        title: "同步与异步执行"
+        autogen: true
+        diagrams_needed: true
+        diagram_types: ["flowchart"]
+      - id: deepeval_04_evaluation_engine_agentic
+        title: "智能体轨迹评估"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+      - id: deepeval_04_evaluation_engine_cache
+        title: "缓存、错误与超时"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+    related_pages: [deepeval_02_architecture, deepeval_06_test_case_and_results, deepeval_07_tracing]
+  - id: deepeval_05_metrics
+    title: "指标体系"
+    filename: "05_metrics.md"
+    description: "指标基类、LLM 评判、自定义指标、分类器与期望"
+    source_files: ["deepeval/metrics/base_metric.py", "deepeval/metrics/__init__.py", "deepeval/metrics/utils.py", "deepeval/metrics/g_eval/g_eval.py"]
+    sections:
+      - id: deepeval_05_metrics_model
+        title: "指标模型与阈值"
+        autogen: true
+        diagrams_needed: true
+        diagram_types: ["class"]
+      - id: deepeval_05_metrics_catalog
+        title: "内置指标分类"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+      - id: deepeval_05_metrics_llm_judge
+        title: "LLM-as-a-Judge 流程"
+        autogen: true
+        diagrams_needed: true
+        diagram_types: ["sequence"]
+      - id: deepeval_05_metrics_custom
+        title: "自定义指标与分类器"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+    related_pages: [deepeval_04_evaluation_engine, deepeval_06_test_case_and_results, deepeval_10_datasets_and_synthesis]
+  - id: deepeval_06_test_case_and_results
+    title: "测试用例与结果模型"
+    filename: "06_test-case-and-results.md"
+    description: "LLMTestCase、ConversationalTestCase、TestRun 与本地持久化"
+    source_files: ["deepeval/test_case/llm_test_case.py", "deepeval/test_case/conversational_test_case.py", "deepeval/test_run/test_run.py", "deepeval/evaluate/types.py"]
+    sections:
+      - id: deepeval_06_test_case_and_results_cases
+        title: "测试用例模型"
+        autogen: true
+        diagrams_needed: true
+        diagram_types: ["class"]
+      - id: deepeval_06_test_case_and_results_results
+        title: "结果、分数与判定"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+      - id: deepeval_06_test_case_and_results_run
+        title: "TestRun 生命周期"
+        autogen: true
+        diagrams_needed: true
+        diagram_types: ["state"]
+      - id: deepeval_06_test_case_and_results_persistence
+        title: "持久化与输出"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+    related_pages: [deepeval_04_evaluation_engine, deepeval_07_tracing, deepeval_10_datasets_and_synthesis]
+  - id: deepeval_07_tracing
+    title: "追踪与可观测性"
+    filename: "07_tracing.md"
+    description: "Trace、Span、OpenTelemetry 桥接与框架自动插桩"
+    source_files: ["deepeval/tracing/tracing.py", "deepeval/tracing/types.py", "deepeval/tracing/otel/setup.py", "deepeval/integrations/openinference/otel.py"]
+    sections:
+      - id: deepeval_07_tracing_model
+        title: "Trace 与 Span 模型"
+        autogen: true
+        diagrams_needed: true
+        diagram_types: ["class"]
+      - id: deepeval_07_tracing_otel
+        title: "OpenTelemetry 桥接"
+        autogen: true
+        diagrams_needed: true
+        diagram_types: ["flowchart"]
+      - id: deepeval_07_tracing_eval
+        title: "在线评估与追踪上下文"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+      - id: deepeval_07_tracing_export
+        title: "上报与本地检查"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+    related_pages: [deepeval_04_evaluation_engine, deepeval_08_integrations, deepeval_11_engineering]
+  - id: deepeval_08_integrations
+    title: "框架集成"
+    filename: "08_integrations.md"
+    description: "回调处理器、自动插桩及主流智能体框架接入"
+    source_files: ["deepeval/integrations/README.md", "deepeval/integrations/openinference/otel.py", "deepeval/integrations/pydantic_ai/instrumentator.py"]
+    sections:
+      - id: deepeval_08_integrations_patterns
+        title: "两种集成模式"
+        autogen: true
+        diagrams_needed: true
+        diagram_types: ["flowchart"]
+      - id: deepeval_08_integrations_openinference
+        title: "OpenInference 自动插桩"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+      - id: deepeval_08_integrations_callbacks
+        title: "回调型集成"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+      - id: deepeval_08_integrations_matrix
+        title: "框架支持矩阵"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+    related_pages: [deepeval_07_tracing, deepeval_03_getting_started]
+  - id: deepeval_09_config_and_cli
+    title: "配置与命令行"
+    filename: "09_config-and-cli.md"
+    description: "Settings、环境变量、CLI 子命令与 pytest 插件"
+    source_files: ["deepeval/config/settings.py", "deepeval/config/settings_manager.py", "deepeval/cli/main.py", "deepeval/plugins/plugin.py", ".env.example"]
+    sections:
+      - id: deepeval_09_config_and_cli_settings
+        title: "配置体系"
+        autogen: true
+        diagrams_needed: true
+        diagram_types: ["flowchart"]
+      - id: deepeval_09_config_and_cli_env
+        title: "关键环境变量"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+      - id: deepeval_09_config_and_cli_commands
+        title: "CLI 命令地图"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+      - id: deepeval_09_config_and_cli_pytest
+        title: "pytest 插件"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+    related_pages: [deepeval_03_getting_started, deepeval_04_evaluation_engine]
+  - id: deepeval_10_datasets_and_synthesis
+    title: "数据集与合成"
+    filename: "10_datasets-and-synthesis.md"
+    description: "EvaluationDataset、Golden、期望和基于文档的合成"
+    source_files: ["deepeval/dataset/dataset.py", "deepeval/dataset/golden.py", "deepeval/dataset/expectations.py", "deepeval/synthesizer/synthesizer.py"]
+    sections:
+      - id: deepeval_10_datasets_and_synthesis_dataset
+        title: "数据集与 Golden"
+        autogen: true
+        diagrams_needed: true
+        diagram_types: ["class"]
+      - id: deepeval_10_datasets_and_synthesis_expectations
+        title: "期望驱动的评估"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+      - id: deepeval_10_datasets_and_synthesis_generation
+        title: "测试数据合成"
+        autogen: true
+        diagrams_needed: true
+        diagram_types: ["flowchart"]
+      - id: deepeval_10_datasets_and_synthesis_remote
+        title: "Confident AI 数据交互"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+    related_pages: [deepeval_06_test_case_and_results, deepeval_04_evaluation_engine]
+  - id: deepeval_11_engineering
+    title: "工程化与扩展"
+    filename: "11_engineering.md"
+    description: "红队、模拟器、优化器、TypeScript、测试与发布"
+    source_files: ["deepeval/red_team/red_team.py", "deepeval/simulator/conversation_simulator.py", "deepeval/optimizer/prompt_optimizer.py", "typescript/package.json"]
+    sections:
+      - id: deepeval_11_engineering_redteam
+        title: "红队扫描"
+        autogen: true
+        diagrams_needed: true
+        diagram_types: ["flowchart"]
+        source_files: ["deepeval/red_team/red_team.py", "deepeval/red_team/red_teamer/red_teamer.py"]
+      - id: deepeval_11_engineering_simulator
+        title: "对话模拟器"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+        source_files: ["deepeval/simulator/simulator.py"]
+      - id: deepeval_11_engineering_optimizer
+        title: "提示词优化"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+        source_files: ["deepeval/optimizer/optimizer.py"]
+      - id: deepeval_11_engineering_typescript_tests
+        title: "TypeScript、测试与发布"
+        autogen: true
+        diagrams_needed: false
+        diagram_types: []
+        source_files: ["typescript/package.json", ".github/workflows/test_core.yml", ".github/workflows/release.yml"]
+    related_pages: [deepeval_01_overview, deepeval_05_metrics, deepeval_09_config_and_cli]
+notes:
+  - "所有页面使用简体中文，保留类名、函数名和环境变量原名。"
+  - "源码引用固定到生成时的提交，避免文档链接随默认分支漂移。"
+  - "README.md 是人工维护的 Wiki 入口，不属于 AUTOGEN 页面。"
