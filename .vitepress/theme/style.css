@@ -1,0 +1,1092 @@
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+:root {
+  --vp-c-brand-1: #333333;
+  --vp-c-brand-2: #000000;
+  --vp-c-brand-3: #666666;
+  --vp-c-brand-soft: rgba(51, 51, 51, 0.08);
+  --vp-c-bg: #f8f7f6;
+  --vp-c-bg-alt: #f8f7f6;
+  --vp-c-bg-elv: #f8f7f6;
+  --vp-c-bg-soft: #f2f1f0;
+  --vp-c-divider: #e0e0e0;
+  --vp-c-gutter: #e0e0e0;
+  --vp-c-border: #d4d4d4;
+  --vp-c-text-1: #333333;
+  --vp-c-text-2: #555555;
+  --vp-c-text-3: #777777;
+  --vp-nav-height: 83px;
+  --vp-nav-bg-color: rgba(248, 247, 246, 0.96);
+  --vp-sidebar-width: 333px;
+  --vp-sidebar-bg-color: #f8f7f6;
+  --vp-layout-max-width: 1440px;
+  --vp-font-family-base: "Geist Variable", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --vp-font-family-mono: "Geist Mono Variable", "SFMono-Regular", Consolas, monospace;
+  --vp-code-font-size: 12.5px;
+  --vp-code-line-height: 1.75;
+  --vp-code-bg: #e5e5e5;
+  --vp-code-color: #333333;
+  --vp-code-block-bg: #e5e5e5;
+  --vp-code-block-color: #333333;
+  --vp-code-copy-code-border-color: #cfcfcf;
+  --vp-code-copy-code-bg: #d9d9d9;
+  --vp-code-copy-code-hover-bg: #cccccc;
+  --wiki-sidebar-muted: #737373;
+  --wiki-sidebar-active: #e8e8e8;
+  --wiki-sidebar-group: #8a8a8a;
+}
+
+.dark {
+  --vp-c-brand-1: #e5e5e5;
+  --vp-c-brand-2: #ffffff;
+  --vp-c-brand-3: #a3a3a3;
+  --vp-c-brand-soft: rgba(255, 255, 255, 0.08);
+  --vp-c-bg: #171717;
+  --vp-c-bg-alt: #171717;
+  --vp-c-bg-elv: #1c1c1c;
+  --vp-c-bg-soft: #242424;
+  --vp-c-divider: #333333;
+  --vp-c-gutter: #333333;
+  --vp-c-border: #444444;
+  --vp-c-text-1: #e5e5e5;
+  --vp-c-text-2: #c4c4c4;
+  --vp-c-text-3: #a3a3a3;
+  --vp-nav-bg-color: rgba(23, 23, 23, 0.96);
+  --vp-sidebar-bg-color: #171717;
+  --vp-code-bg: #333333;
+  --vp-code-color: #e5e5e5;
+  --vp-code-block-bg: #242424;
+  --vp-code-block-color: #e5e5e5;
+  --vp-code-copy-code-border-color: #444444;
+  --vp-code-copy-code-bg: #333333;
+  --vp-code-copy-code-hover-bg: #3d3d3d;
+  --wiki-sidebar-muted: #a3a3a3;
+  --wiki-sidebar-active: #2e2e2e;
+  --wiki-sidebar-group: #8f8f8f;
+}
+
+html {
+  background: var(--vp-c-bg);
+  scroll-padding-top: 110px;
+}
+
+body {
+  color: var(--vp-c-text-1);
+  font-size: 14.8px;
+  line-height: 25.9px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.VPNav {
+  height: var(--vp-nav-height);
+}
+
+.VPNavBar:not(.home) {
+  border-bottom-color: transparent;
+  background-color: var(--vp-c-bg);
+}
+
+.VPNavBar .wrapper {
+  padding: 0;
+}
+
+.VPNavBar .container {
+  height: var(--vp-nav-height);
+}
+
+.VPNavBar .container > .title[data-v-9fd4d1dd] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  width: 333px;
+  height: var(--vp-nav-height);
+  padding: 0 0 0 45px;
+  border-right: 0;
+  background: transparent;
+}
+
+.VPNavBar .container > .title .VPNavBarTitle {
+  padding: 0;
+}
+
+.VPNavBar .container > .title .logo {
+  display: none;
+}
+
+.VPNavBar .container > .title .title {
+  gap: 7px;
+  height: var(--vp-nav-height);
+  color: var(--vp-c-text-1);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.wiki-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 6px;
+  background: #333333;
+  color: #f8f7f6;
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.dark .wiki-mark {
+  background: #e5e5e5;
+  color: #171717;
+}
+
+.wiki-repo-label {
+  overflow: hidden;
+  max-width: 210px;
+  margin-left: 1px;
+  color: var(--vp-c-text-1);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wiki-repo-label::before {
+  content: "/";
+  margin-right: 7px;
+  color: var(--vp-c-text-3);
+  font-weight: 400;
+}
+
+.VPNavBar .container > .content[data-v-9fd4d1dd] {
+  padding: 0 32px 0 333px;
+}
+
+.VPNavBar .content-body {
+  gap: 14px;
+}
+
+.wiki-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.wiki-nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 11px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 7px;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wiki-nav-link:hover {
+  border-color: var(--vp-c-border);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+}
+
+.wiki-nav-link svg {
+  width: 14px;
+  height: 14px;
+}
+
+.wiki-nav-promo {
+  margin-right: 6px;
+  color: var(--vp-c-text-3);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.VPNavBarSearch .DocSearch-Button {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 7px;
+  background: var(--vp-c-bg);
+}
+
+.DocSearch-Button-Placeholder {
+  color: var(--vp-c-text-3);
+  font-size: 13px;
+}
+
+.VPNavBarAppearance .VPSwitch {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 7px;
+  background: var(--vp-c-bg);
+}
+
+.VPNavBarAppearance .check {
+  width: 18px;
+  height: 18px;
+  background: transparent;
+}
+
+.VPNavBarAppearance .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--vp-c-text-2);
+}
+
+.VPNavBarSocialLinks,
+.VPNavBarExtra {
+  display: none;
+}
+
+.VPNavBar .divider[data-v-9fd4d1dd] {
+  padding-left: 333px;
+}
+
+.VPNavBar .divider-line[data-v-9fd4d1dd] {
+  border-top: 1px dashed var(--vp-c-divider);
+  background: transparent;
+}
+
+.VPSidebar[data-v-42c4c606] {
+  top: var(--vp-nav-height);
+  bottom: 0;
+  left: 0;
+  z-index: var(--vp-z-index-sidebar);
+  display: flex;
+  flex-direction: column;
+  width: 333px;
+  max-width: 100%;
+  height: calc(100vh - var(--vp-nav-height));
+  padding: 27px 45px 80px;
+  border-right: 0;
+  background: var(--vp-sidebar-bg-color);
+}
+
+.VPSidebar .curtain {
+  display: none;
+}
+
+.VPSidebar .nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0;
+}
+
+.wiki-index-meta {
+  margin: 0 8px 20px;
+  color: var(--vp-c-text-3);
+  font-size: 12px;
+  line-height: 19px;
+}
+
+.wiki-index-meta a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wiki-index-meta a:hover {
+  color: var(--vp-c-text-1);
+}
+
+.wiki-index-meta code {
+  font-size: 11px;
+}
+
+.wiki-refresh-card {
+  position: relative;
+  margin: 0 8px 24px;
+  padding: 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg-soft);
+}
+
+.wiki-refresh-dismiss {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  width: 20px;
+  height: 20px;
+  color: var(--vp-c-text-3);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 18px;
+}
+
+.wiki-refresh-title {
+  margin: 0;
+  color: var(--vp-c-text-1);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.wiki-refresh-copy {
+  margin: 6px 10px 0 0;
+  color: var(--vp-c-text-3);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.wiki-sidebar-spacer {
+  flex: 1;
+  min-height: 40px;
+}
+
+.wiki-index-footer {
+  margin-bottom: 0;
+}
+
+.wiki-page-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 20px;
+  padding: 0 16px;
+  color: var(--vp-c-text-3);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.wiki-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.wiki-page-status-separator {
+  color: var(--vp-c-border);
+}
+
+.VPSidebar .group + .group {
+  margin-top: 20px;
+}
+
+.VPSidebar .VPSidebarItem.level-0 {
+  padding-bottom: 2px;
+}
+
+.VPSidebar .VPSidebarItem.level-0 > .item {
+  min-height: 30px;
+  margin-bottom: 4px;
+  padding: 0 8px;
+  border-radius: 5px;
+}
+
+.VPSidebar .VPSidebarItem.level-0 > .item > .text,
+.VPSidebar .VPSidebarItem.level-0 > .item > .link > .text {
+  padding: 5px 0;
+  color: var(--vp-c-text-1);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.VPSidebar .VPSidebarItem.level-1,
+.VPSidebar .VPSidebarItem.level-2 {
+  margin: 1px 0;
+}
+
+.VPSidebar .VPSidebarItem.level-1 > .item,
+.VPSidebar .VPSidebarItem.level-2 > .item {
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: 5px;
+}
+
+.VPSidebar .VPSidebarItem.level-1 .text,
+.VPSidebar .VPSidebarItem.level-2 .text {
+  padding: 6px 0;
+  color: var(--wiki-sidebar-muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.VPSidebar .VPSidebarItem.level-0 > .item > .indicator,
+.VPSidebar .VPSidebarItem.level-1 > .item > .indicator,
+.VPSidebar .VPSidebarItem.level-2 > .item > .indicator {
+  display: none;
+}
+
+.VPSidebar .VPSidebarItem.level-1.is-active > .item,
+.VPSidebar .VPSidebarItem.level-2.is-active > .item,
+.VPSidebar .VPSidebarItem.level-0.is-active > .item {
+  background: var(--wiki-sidebar-active);
+}
+
+.VPSidebar .VPSidebarItem.level-1.is-active > .item > .link > .text,
+.VPSidebar .VPSidebarItem.level-2.is-active > .item > .link > .text,
+.VPSidebar .VPSidebarItem.level-0.is-active > .item > .link > .text,
+.VPSidebar .VPSidebarItem.level-1.is-link > .item > .link:hover .text,
+.VPSidebar .VPSidebarItem.level-2.is-link > .item > .link:hover .text {
+  color: var(--vp-c-text-1) !important;
+}
+
+.VPSidebar .VPSidebarItem.level-0:not(.is-link) > .item > .text {
+  color: var(--wiki-sidebar-group);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.VPSidebar .VPSidebarItem .items {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.VPSidebar .VPSidebarItem .caret {
+  width: 24px;
+  height: 24px;
+  margin-right: 3px;
+}
+
+.VPContent.has-sidebar {
+  padding-left: 333px;
+}
+
+.VPDoc[data-v-e6f2a212] {
+  padding: 32px 0 96px;
+}
+
+.VPDoc .container[data-v-e6f2a212] {
+  display: grid;
+  grid-template-columns: minmax(0, 672px) minmax(0, 256px);
+  justify-content: center;
+  gap: 40px;
+  max-width: 968px;
+  margin: 0 3px;
+}
+
+.VPDoc.has-aside .content[data-v-e6f2a212] {
+  order: 1;
+  min-width: 0;
+  padding: 0;
+}
+
+.VPDoc.has-aside .content-container[data-v-e6f2a212] {
+  max-width: 672px;
+}
+
+.VPDoc .aside[data-v-e6f2a212] {
+  order: 2;
+  display: block;
+  width: 256px;
+  max-width: 256px;
+  padding-left: 0;
+}
+
+.VPDoc .aside-container[data-v-e6f2a212] {
+  position: sticky;
+  top: 0;
+  width: 256px;
+  padding-top: calc(var(--vp-nav-height) + 32px);
+}
+
+.VPDoc .aside-curtain[data-v-e6f2a212] {
+  display: none;
+}
+
+.VPDoc .aside-content[data-v-e6f2a212] {
+  min-height: calc(100vh - var(--vp-nav-height) - 32px);
+  padding-bottom: 32px;
+}
+
+.VPDocAsideOutline .content {
+  border-left: 0;
+  padding-left: 16px;
+  font-size: 14px;
+}
+
+.VPDocAsideOutline .outline-title[data-v-f610f197] {
+  padding: 0 0 20px;
+  color: var(--vp-c-text-1);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.VPDocAsideOutline .outline-marker[data-v-f610f197] {
+  display: none;
+}
+
+.VPDocAsideOutline .VPDocOutlineItem {
+  padding: 0;
+}
+
+.VPDocAsideOutline .VPDocOutlineItem.root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.VPDocAsideOutline .VPDocOutlineItem.root > li {
+  margin: 0;
+}
+
+.VPDocAsideOutline .VPDocOutlineItem.nested {
+  margin-top: 12px;
+}
+
+.VPDocAsideOutline .VPDocOutlineItem .indicator {
+  display: none;
+}
+
+.VPDocAsideOutline ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.VPDocAsideOutline li {
+  margin: 0 0 12px;
+  line-height: 20px;
+}
+
+.VPDocAsideOutline li li {
+  margin: 0 0 12px 12px;
+}
+
+.VPDocAsideOutline li li li {
+  margin-left: 24px;
+}
+
+.VPDocAsideOutline .outline-link[data-v-f610f197] {
+  display: block;
+  padding-right: 4px;
+  color: var(--vp-c-text-3);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  text-decoration: none;
+}
+
+.VPDocAsideOutline a:hover,
+.VPDocAsideOutline .is-active > a {
+  color: var(--vp-c-text-1);
+  font-weight: 500;
+}
+
+.vp-doc {
+  color: var(--vp-c-text-1);
+  font-size: 14.8px;
+  line-height: 25.9px;
+  overflow-wrap: anywhere;
+}
+
+.vp-doc h1 {
+  margin: 0 0 17.6px;
+  color: var(--vp-c-text-1);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 30px;
+}
+
+.vp-doc h2 {
+  margin: 30px 0 16px;
+  padding: 0;
+  border-top: 0;
+  color: var(--vp-c-text-1);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 28px;
+}
+
+.vp-doc h3 {
+  margin: 26.64px 0 8.88px;
+  color: var(--vp-c-text-1);
+  font-size: 17.76px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 29.3px;
+}
+
+.vp-doc h4 {
+  margin: 24px 0 8px;
+  color: var(--vp-c-text-1);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.vp-doc .header-anchor {
+  top: 0;
+}
+
+.vp-doc h2 .header-anchor {
+  top: 0;
+}
+
+.vp-doc p {
+  margin: 17.02px 0;
+  line-height: 25.9px;
+}
+
+.vp-doc a {
+  color: var(--vp-c-text-1);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: #b5b5b5;
+  text-underline-offset: 2px;
+}
+
+.vp-doc a:hover {
+  color: var(--vp-c-text-1);
+  text-decoration-color: currentColor;
+}
+
+.vp-doc strong {
+  font-weight: 600;
+}
+
+.vp-doc ul,
+.vp-doc ol {
+  margin: 17px 0;
+  padding-left: 20px;
+}
+
+.vp-doc li + li {
+  margin-top: 6px;
+}
+
+.vp-doc hr {
+  margin: 24px 0;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc :not(pre) > code {
+  padding: 3.2px 4px;
+  border-radius: 4px;
+  background: var(--vp-code-bg);
+  color: var(--vp-code-color);
+  font-family: var(--vp-font-family-mono);
+  font-size: 12.58px;
+  font-weight: 500;
+  line-height: 15px;
+}
+
+.vp-doc div[class*="language-"],
+.vp-block {
+  margin: 22px 0;
+  border-radius: 6px;
+  background: var(--vp-code-block-bg);
+}
+
+.vp-doc div[class*="language-"] pre {
+  padding: 12px 16px;
+}
+
+.vp-doc div[class*="language-"] code {
+  padding: 0;
+  background: transparent;
+  color: var(--vp-code-block-color);
+  font-family: var(--vp-font-family-mono);
+  font-size: 12.58px;
+  line-height: 22px;
+}
+
+.vp-doc .mermaid {
+  display: flex;
+  justify-content: center;
+  margin: 22px 0;
+  padding: 16px;
+  overflow: auto;
+  border: 0;
+  border-radius: 6px;
+  background: var(--vp-c-bg-soft);
+}
+
+.vp-doc .mermaid pre {
+  margin: 0;
+  background: transparent;
+}
+
+.vp-doc details {
+  margin: 0 0 8px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: transparent;
+}
+
+.vp-doc summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  color: var(--vp-c-text-1);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 25.9px;
+  list-style: none;
+}
+
+.vp-doc summary::-webkit-details-marker {
+  display: none;
+}
+
+.vp-doc summary::before {
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  content: "";
+  transform: rotate(-45deg);
+  transition: transform 0.2s;
+}
+
+.vp-doc details[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.vp-doc details > *:not(summary) {
+  margin-right: 12px;
+  margin-left: 12px;
+}
+
+.vp-doc details ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-doc details li {
+  max-width: 100%;
+  margin: 0;
+}
+
+.vp-doc details li a {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--vp-code-bg);
+  color: var(--vp-code-color);
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  line-height: 18px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.vp-doc blockquote {
+  margin: 17px 0;
+  padding: 0 0 0 14px;
+  border-left: 2px solid var(--vp-c-border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+}
+
+.vp-doc blockquote p {
+  margin: 0;
+  font-size: inherit;
+  line-height: 25.9px;
+}
+
+.vp-doc table {
+  display: table;
+  width: 100%;
+  margin: 25.9px 0;
+  overflow: hidden;
+  border: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: 12.95px;
+  line-height: 19.425px;
+}
+
+.vp-doc thead {
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc tr {
+  border: 0;
+  background: transparent;
+}
+
+.vp-doc th,
+.vp-doc td {
+  min-width: 0;
+  padding: 8px 10px;
+  border: 0;
+  vertical-align: top;
+}
+
+.vp-doc th:first-child,
+.vp-doc td:first-child {
+  padding-left: 0;
+}
+
+.vp-doc th:last-child,
+.vp-doc td:last-child {
+  padding-right: 0;
+}
+
+.vp-doc th {
+  background: transparent;
+  color: var(--vp-c-text-1);
+  font-size: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.vp-doc td {
+  color: inherit;
+  font-size: inherit;
+}
+
+.vp-doc tbody tr:nth-child(even) {
+  background: transparent;
+}
+
+.vp-doc table code {
+  font-size: 11px;
+}
+
+.VPDocFooter,
+.pager-link {
+  border-color: var(--vp-c-divider);
+}
+
+.pager-link {
+  border-radius: 7px;
+}
+
+.VPDocFooterLastUpdated {
+  color: var(--vp-c-text-3);
+  font-size: 12px;
+}
+
+.VPNavScreen {
+  background: var(--vp-c-bg);
+}
+
+.VPNavScreen .VPNavScreenMenuLink {
+  color: var(--vp-c-text-2);
+}
+
+.VPNavScreen .wiki-mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 0 24px;
+}
+
+.VPNavScreen .wiki-mobile-nav a {
+  padding: 9px 12px;
+  border-radius: 6px;
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+  line-height: 20px;
+  text-decoration: none;
+}
+
+.VPNavScreen .wiki-mobile-nav a:hover,
+.VPNavScreen .wiki-mobile-nav a.active {
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+}
+
+@media (max-width: 1279px) {
+  .wiki-nav-promo {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .VPNavBar .container > .title[data-v-9fd4d1dd] {
+    width: 288px;
+    padding-left: 24px;
+  }
+
+  .VPNavBar .container > .content[data-v-9fd4d1dd] {
+    padding-left: 288px;
+  }
+
+  .VPNavBar .divider[data-v-9fd4d1dd] {
+    padding-left: 288px;
+  }
+
+  .VPSidebar[data-v-42c4c606] {
+    width: 288px;
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .VPContent.has-sidebar {
+    padding-left: 288px;
+  }
+
+  .VPDoc[data-v-e6f2a212] {
+    padding-right: 32px;
+    padding-left: 32px;
+  }
+
+  .VPDoc .container[data-v-e6f2a212] {
+    display: block;
+    max-width: 672px;
+  }
+
+  .VPDoc .aside[data-v-e6f2a212] {
+    display: none;
+  }
+
+  .wiki-nav-link {
+    width: 34px;
+    padding: 0;
+  }
+}
+
+@media (max-width: 959px) {
+  .VPNavBar .container > .content[data-v-9fd4d1dd] {
+    min-width: 0;
+  }
+
+  .VPNavBar .content-body {
+    min-width: 0;
+  }
+
+  .VPNavBar .container > .title[data-v-9fd4d1dd] {
+    position: static;
+    width: auto;
+    min-width: 0;
+    padding: 0 0 0 16px;
+  }
+
+  .VPNavBar .container > .content[data-v-9fd4d1dd] {
+    padding: 0 12px 0 16px;
+  }
+
+  .VPNavBar .container > .title .title {
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  .wiki-repo-label {
+    max-width: 190px;
+    font-size: 16px;
+  }
+
+  .VPNavBar .content-body > .VPNavBarSearch {
+    flex: 0 0 auto;
+    padding-left: 0;
+  }
+
+  .VPNavBar .hamburger {
+    flex: 0 0 40px;
+    width: 40px;
+  }
+
+  .wiki-nav-actions,
+  .VPNavBarSocialLinks {
+    display: none;
+  }
+
+  .VPNavBar .divider[data-v-9fd4d1dd] {
+    padding-left: 0;
+  }
+
+  .VPSidebar[data-v-42c4c606] {
+    top: 0;
+    z-index: 60;
+    width: min(333px, calc(100vw - 64px));
+    height: 100vh;
+    padding: 24px 24px 80px;
+    box-shadow: var(--vp-c-shadow-3);
+  }
+
+  .VPContent.has-sidebar {
+    padding-left: 0;
+  }
+
+  .VPDoc[data-v-e6f2a212] {
+    padding-top: 24px;
+  }
+}
+
+@media (max-width: 639px) {
+  .VPNavBar .wrapper {
+    padding: 0;
+  }
+
+  .VPNavBar .container > .title[data-v-9fd4d1dd] {
+    padding-left: 12px;
+  }
+
+  .wiki-mark {
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+  }
+
+  .wiki-repo-label {
+    max-width: 160px;
+    font-size: 14px;
+  }
+
+  .VPNavBarSearch .DocSearch-Button {
+    width: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .DocSearch-Button-Placeholder,
+  .DocSearch-Button-Keys {
+    display: none;
+  }
+
+  .VPDoc[data-v-e6f2a212] {
+    padding: 24px 16px 64px;
+  }
+
+  .vp-doc h1 {
+    font-size: 22px;
+  }
+
+  .vp-doc h2 {
+    font-size: 20px;
+  }
+
+  .vp-doc div[class*="language-"] {
+    margin-right: -16px;
+    margin-left: -16px;
+    border-radius: 0;
+  }
+
+  .vp-doc table {
+    display: block;
+    overflow-x: auto;
+  }
+}

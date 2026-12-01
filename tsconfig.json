@@ -9,5 +9,5 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": ["node"]
   },
-  "include": ["env.d.ts", ".vitepress/**/*.ts", "theme/**/*.ts", "theme/**/*.vue", "theme/**/*.d.ts", "scripts/**/*.mjs"]
+  "include": ["env.d.ts", ".vitepress/**/*.ts", ".vitepress/**/*.vue", ".vitepress/**/*.d.ts", "scripts/**/*.mjs"]
 }

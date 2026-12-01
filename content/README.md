@@ -4,7 +4,7 @@
 
 - **源码基线**：[confident-ai/deepeval@1257139](https://github.com/confident-ai/deepeval/commit/125713992704a3c556166c72aae71298326a30e8)
 - **包版本**：4.3.6
-- **生成日期**：2026-12-01
+- **生成日期**：2026-11-26
 - **输出语言**：简体中文
 - **目录定义**：[toc.yaml](toc.yaml)
 

@@ -29,7 +29,20 @@ async function convertWikiLinks(content) {
     const displayLabel = label === target ? target.replace(/\.md$/, "") : label;
     converted = converted.replace(match[0], `[${displayLabel}](./${route})`);
   }
+  converted = converted.replace(
+    /\[([^\]]+)\]\(([A-Za-z0-9][A-Za-z0-9_-]*)\.md\)/g,
+    (_, label, page) => `[${label}](./${page}.html)`,
+  );
   return converted;
+}
+
+function placeSourceFilesAfterTitle(markdown) {
+  const detailsPattern = /^<details>\s*<summary>📚 Relevant source files<\/summary>[\s\S]*?^<\/details>\s*/m;
+  const details = markdown.match(detailsPattern);
+  if (!details) return markdown;
+
+  const withoutDetails = markdown.replace(detailsPattern, "");
+  return withoutDetails.replace(/^# .+$/m, (title) => `${title}\n\n${details[0].trim()}`);
 }
 
 async function syncDirectory(source, destination) {
@@ -46,7 +59,8 @@ async function syncDirectory(source, destination) {
       const outputPath = entry.name === "README.md"
         ? path.join(destination, "wiki-index.md")
         : destinationPath;
-      await writeFile(outputPath, await convertWikiLinks(markdown), "utf8");
+      const webMarkdown = placeSourceFilesAfterTitle(await convertWikiLinks(markdown));
+      await writeFile(outputPath, webMarkdown, "utf8");
     } else if (entry.isFile() && entry.name === "toc.yaml") {
       await cp(sourcePath, destinationPath);
     }

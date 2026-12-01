@@ -23,11 +23,13 @@ npm run docs:preview
 
 ## 更新内容
 
-1. 使用 `wiki` 技能或直接更新 `content/*.md` 与 `content/toc.yaml`。
+1. 使用 `wiki` 技能或直接更新 `content/*.md` 与 `content/toc.yaml`。同步脚本会把相关源码文件卡片移到页面标题之后，并将 Markdown 章节链接转换为 `.html`。
 2. 运行 `npm run sync`，再运行开发或构建命令。
 3. 提交 `content/`、主题和配置文件，不要提交同步生成的章节 Markdown、`index.md`、`wiki-index.md`、`toc.yaml`、`.vitepress/wiki-nav.generated.ts` 与 `.vitepress/dist/`。
 
 导航由 `content/toc.yaml` 自动生成。同步过程仅转换网页展示所需的 Wiki 链接，不修改原始 Markdown。
+
+自定义主题位于 `.vitepress/theme/`，参照 Cognition DeepWiki 的页面布局，使用暖白背景、Geist 字体、浅色三栏导航、灰色选中态和紧凑的源码卡片。页面同时适配深色模式与移动端。
 
 ## 发布到 GitHub Pages
 
