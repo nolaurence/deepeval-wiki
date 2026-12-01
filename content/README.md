@@ -32,6 +32,19 @@
 
 接入智能体框架时，先阅读 [系统架构](02_architecture.md)，再按 [框架集成](08_integrations.md) 选择回调或自动插桩方案，并结合 [追踪与可观测性](07_tracing.md) 理解执行轨迹。
 
+## 术语表
+
+| 术语 | 含义 | 继续阅读 |
+|------|------|----------|
+| LLMTestCase | 单轮评估的输入载体，包含输入、实际输出以及可选上下文 | [测试用例模型](06_test-case-and-results.md#测试用例模型) |
+| ConversationalTestCase | 多轮对话评估的输入载体 | [测试用例模型](06_test-case-and-results.md#测试用例模型) |
+| Metric | 对测试用例评分并给出解释的评估对象 | [指标体系](05_metrics.md#指标模型与阈值) |
+| GEval | 使用自然语言标准或评估步骤的通用 LLM 评判指标 | [GEval 与自定义指标](05_metrics.md#自定义指标与分类器) |
+| Golden | 带期望结果的数据集记录，用于驱动可重复评估 | [数据集与 Golden](10_datasets-and-synthesis.md#数据集与-golden) |
+| Trace / Span | 按层级记录一次执行过程及其内部操作 | [追踪与可观测性](07_tracing.md#trace-与-span-模型) |
+| TestRun | 一次评估运行的汇总、进度与生命周期状态 | [TestRun 生命周期](06_test-case-and-results.md#testrun-生命周期) |
+| OpenTelemetry | 与追踪数据采集、传播和导出相关的开放标准 | [OpenTelemetry 桥接](07_tracing.md#opentelemetry-桥接) |
+
 ## 生成与更新
 
 所有页面都带有 `PAGE_ID` 与 `AUTOGEN` 标记，源码引用固定到上述提交。修改 `toc.yaml` 或源码后，可使用已安装的 `wiki` 技能增量更新：

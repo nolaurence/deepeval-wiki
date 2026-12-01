@@ -15,10 +15,10 @@
   --vp-c-border: #d4d4d4;
   --vp-c-text-1: #333333;
   --vp-c-text-2: #555555;
-  --vp-c-text-3: #777777;
-  --vp-nav-height: 83px;
+  --vp-c-text-3: #666666;
+  --vp-nav-height: 82px;
   --vp-nav-bg-color: rgba(248, 247, 246, 0.96);
-  --vp-sidebar-width: 333px;
+  --vp-sidebar-width: 288px;
   --vp-sidebar-bg-color: #f8f7f6;
   --vp-layout-max-width: 1440px;
   --vp-font-family-base: "Geist Variable", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -107,9 +107,9 @@ textarea {
   left: 0;
   display: flex;
   align-items: center;
-  width: 333px;
+  width: 312px;
   height: var(--vp-nav-height);
-  padding: 0 0 0 45px;
+  padding: 0 0 0 24px;
   border-right: 0;
   background: transparent;
 }
@@ -122,33 +122,19 @@ textarea {
   display: none;
 }
 
+.wiki-source-note {
+  color: var(--vp-c-text-3);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
 .VPNavBar .container > .title .title {
   gap: 7px;
   height: var(--vp-nav-height);
   color: var(--vp-c-text-1);
   font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.wiki-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 25px;
-  height: 25px;
-  border-radius: 6px;
-  background: #333333;
-  color: #f8f7f6;
-  font-family: var(--vp-font-family-mono);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.dark .wiki-mark {
-  background: #e5e5e5;
-  color: #171717;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
 .wiki-repo-label {
@@ -158,7 +144,7 @@ textarea {
   color: var(--vp-c-text-1);
   font-size: 18px;
   font-weight: 400;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -171,11 +157,24 @@ textarea {
 }
 
 .VPNavBar .container > .content[data-v-9fd4d1dd] {
-  padding: 0 32px 0 333px;
+  padding: 0 24px 0 312px;
+}
+
+.VPNavBar.home .container > .title[data-v-9fd4d1dd] {
+  width: 100%;
+  padding-left: 24px;
+}
+
+.VPNavBar.home .container > .content[data-v-9fd4d1dd] {
+  padding-left: 312px;
 }
 
 .VPNavBar .content-body {
-  gap: 14px;
+  gap: 16px;
+}
+
+.VPNavBarAppearance {
+  order: 2;
 }
 
 .wiki-nav-actions {
@@ -183,6 +182,26 @@ textarea {
   align-items: center;
   gap: 10px;
   margin-left: auto;
+  order: 1;
+}
+
+.wiki-nav-link > span:first-child {
+  display: inline-flex;
+}
+
+.wiki-share-status {
+  position: absolute;
+  top: calc(var(--vp-nav-height) - 6px);
+  right: 24px;
+  z-index: 10;
+  padding: 4px 8px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 5px;
+  background: var(--vp-c-bg-elv);
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  line-height: 18px;
+  pointer-events: none;
 }
 
 .wiki-nav-link {
@@ -190,13 +209,13 @@ textarea {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 34px;
-  padding: 6px 11px;
+  min-height: 32px;
+  padding: 4px 10px;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 7px;
+  border-radius: 6px;
   color: var(--vp-c-text-2);
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 400;
   line-height: 20px;
   text-decoration: none;
   white-space: nowrap;
@@ -209,23 +228,27 @@ textarea {
 }
 
 .wiki-nav-link svg {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
 }
 
-.wiki-nav-promo {
-  margin-right: 6px;
-  color: var(--vp-c-text-3);
-  font-size: 12px;
-  white-space: nowrap;
+.wiki-nav-link-primary {
+  border-color: transparent;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.wiki-nav-link-primary:hover {
+  border-color: #1d4ed8;
+  background: #1d4ed8;
+  color: #ffffff;
 }
 
 .VPNavBarSearch .DocSearch-Button {
-  height: 34px;
-  padding: 0 10px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 7px;
-  background: var(--vp-c-bg);
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
 .DocSearch-Button-Placeholder {
@@ -234,11 +257,10 @@ textarea {
 }
 
 .VPNavBarAppearance .VPSwitch {
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 7px;
-  background: var(--vp-c-bg);
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
 }
 
 .VPNavBarAppearance .check {
@@ -259,7 +281,7 @@ textarea {
 }
 
 .VPNavBar .divider[data-v-9fd4d1dd] {
-  padding-left: 333px;
+  padding-left: 312px;
 }
 
 .VPNavBar .divider-line[data-v-9fd4d1dd] {
@@ -270,17 +292,18 @@ textarea {
 .VPSidebar[data-v-42c4c606] {
   top: var(--vp-nav-height);
   bottom: 0;
-  left: 0;
+  left: 24px;
   z-index: var(--vp-z-index-sidebar);
   display: flex;
   flex-direction: column;
-  width: 333px;
+  width: 288px;
   max-width: 100%;
   height: calc(100vh - var(--vp-nav-height));
-  padding: 24px 16px 32px 45px;
+  padding: 36px 16px 36px 0;
   overflow: hidden;
   border-right: 0;
   background: var(--vp-sidebar-bg-color);
+  border-right: 1px dashed var(--vp-c-divider);
 }
 
 .VPSidebar .curtain {
@@ -299,11 +322,11 @@ textarea {
 }
 
 .wiki-index-meta {
-  margin: 0 0 16px;
-  padding: 0 8px;
+  margin: 0 0 18px;
+  padding: 0;
   color: var(--vp-c-text-3);
   font-size: 12px;
-  line-height: 16px;
+  line-height: 20px;
 }
 
 .wiki-index-meta a {
@@ -342,7 +365,7 @@ textarea {
 }
 
 .VPSidebar .group + .group {
-  margin-top: 4px;
+  margin-top: 0;
 }
 
 .VPSidebar .VPSidebarItem.level-0 {
@@ -360,7 +383,7 @@ textarea {
 .VPSidebar .VPSidebarItem.level-0 > .item > .link > .text,
 .VPSidebar .VPSidebarItem.level-1 > .item > .link > .text {
   padding: 6px 8px;
-  color: var(--vp-c-text-1);
+  color: var(--vp-c-text-3);
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
@@ -396,6 +419,11 @@ textarea {
   background: var(--wiki-sidebar-active);
 }
 
+.VPSidebar .VPSidebarItem.level-0 > .item:hover,
+.VPSidebar .VPSidebarItem.level-1 > .item:hover {
+  background: var(--vp-c-bg-soft);
+}
+
 .VPSidebar .VPSidebarItem.level-0.is-active > .item > .link > .text,
 .VPSidebar .VPSidebarItem.level-1.is-active > .item > .link > .text,
 .VPSidebar .VPSidebarItem.level-2.is-active > .item > .link > .text,
@@ -410,25 +438,38 @@ textarea {
   padding-left: 12px;
 }
 
+.VPSidebar .VPSidebarItem .text small {
+  display: block;
+  margin-top: 1px;
+  color: var(--vp-c-text-3);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
 .VPSidebar .VPSidebarItem .caret {
   display: none;
 }
 
 .VPContent.has-sidebar {
-  padding-left: 333px;
+  padding-left: 352px;
 }
 
 .VPDoc[data-v-e6f2a212] {
-  padding: 32px 0 96px;
+  padding: 0 24px 160px 0;
+}
+
+.VPDoc > .container > .content {
+  padding-top: 32px;
 }
 
 .VPDoc .container[data-v-e6f2a212] {
   display: grid;
-  grid-template-columns: minmax(0, 672px) minmax(0, 256px);
+  grid-template-columns: minmax(0, 593px) minmax(0, 256px);
   justify-content: center;
   gap: 40px;
-  max-width: 968px;
-  margin: 0 3px;
+  max-width: 889px;
+  margin: 0 auto;
 }
 
 .VPDoc.has-aside .content[data-v-e6f2a212] {
@@ -438,7 +479,7 @@ textarea {
 }
 
 .VPDoc.has-aside .content-container[data-v-e6f2a212] {
-  max-width: 672px;
+  max-width: 593px;
 }
 
 .VPDoc .aside[data-v-e6f2a212] {
@@ -447,13 +488,15 @@ textarea {
   width: 256px;
   max-width: 256px;
   padding-left: 0;
+  border-left: 1px dashed var(--vp-c-divider);
 }
 
 .VPDoc .aside-container[data-v-e6f2a212] {
   position: sticky;
   top: 0;
   width: 256px;
-  padding-top: calc(var(--vp-nav-height) + 32px);
+  padding-top: calc(var(--vp-nav-height) + 96px);
+  padding-left: 32px;
 }
 
 .VPDoc .aside-curtain[data-v-e6f2a212] {
@@ -467,12 +510,12 @@ textarea {
 
 .VPDocAsideOutline .content {
   border-left: 0;
-  padding-left: 16px;
+  padding-left: 0;
   font-size: 14px;
 }
 
 .VPDocAsideOutline .outline-title[data-v-f610f197] {
-  padding: 0 0 20px;
+  padding: 0 0 24px;
   color: var(--vp-c-text-1);
   font-size: 18px;
   font-weight: 500;
@@ -490,15 +533,21 @@ textarea {
 .VPDocAsideOutline .VPDocOutlineItem.root {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 4px;
 }
 
 .VPDocAsideOutline .VPDocOutlineItem.root > li {
   margin: 0;
 }
 
-.VPDocAsideOutline .VPDocOutlineItem.nested {
+.VPDocAsideOutline .VPDocOutlineItem.root > li + li {
   margin-top: 12px;
+}
+
+.VPDocAsideOutline .VPDocOutlineItem.nested {
+  margin-top: 0;
+  padding-right: 0;
+  padding-left: 12px;
 }
 
 .VPDocAsideOutline .VPDocOutlineItem .indicator {
@@ -512,26 +561,31 @@ textarea {
 }
 
 .VPDocAsideOutline li {
-  margin: 0 0 12px;
+  margin: 0;
   line-height: 20px;
 }
 
 .VPDocAsideOutline li li {
-  margin: 0 0 12px 12px;
+  margin: 0 0 0 12px;
 }
 
 .VPDocAsideOutline li li li {
   margin-left: 24px;
 }
 
-.VPDocAsideOutline .outline-link[data-v-f610f197] {
+.VPDocAsideOutline .outline-link {
   display: block;
-  padding-right: 4px;
+  padding: 0 4px 0 0;
   color: var(--vp-c-text-3);
   font-size: 14px;
   font-weight: 400;
-  line-height: 20px;
+  line-height: 18px;
   text-decoration: none;
+}
+
+.VPDocAsideOutline .root > .VPDocOutlineItem > .outline-link {
+  color: var(--vp-c-text-1);
+  font-weight: 400;
 }
 
 .VPDocAsideOutline a:hover,
@@ -677,7 +731,7 @@ textarea {
 }
 
 .vp-doc details {
-  margin: 0 0 8px;
+  margin: 0 0 24px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 8px;
   background: transparent;
@@ -687,7 +741,7 @@ textarea {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px;
+  padding: 10px 12px;
   color: var(--vp-c-text-1);
   cursor: pointer;
   font-size: 14px;
@@ -866,39 +920,167 @@ textarea {
   color: var(--vp-c-text-1);
 }
 
-@media (max-width: 1279px) {
-  .wiki-nav-promo {
-    display: none;
+.wiki-doc-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.wiki-ask {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-elv);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 8%);
+}
+
+.wiki-ask-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wiki-ask-field > svg {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  color: var(--vp-c-text-3);
+}
+
+.wiki-ask input {
+  width: 100%;
+  min-width: 0;
+  padding: 4px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--vp-c-text-1);
+  font-size: 14px;
+}
+
+.wiki-ask input::placeholder {
+  color: var(--vp-c-text-3);
+}
+
+.wiki-ask-submit {
+  display: inline-flex;
+  flex: 0 0 28px;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 7px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  cursor: pointer;
+}
+
+.wiki-ask-submit:hover {
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+}
+
+.wiki-ask-hint {
+  margin: 6px 0 0;
+  color: var(--vp-c-text-3);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.VPHomeHero .container {
+  display: block;
+  max-width: 720px;
+}
+
+.VPHomeHero .VPHero {
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.wiki-home-hero {
+  margin-bottom: 20px;
+}
+
+.wiki-home-hero .wiki-index-meta {
+  margin-bottom: 24px;
+}
+
+.wiki-home-ask {
+  width: min(100%, 593px);
+}
+
+.VPHomeHero .main {
+  max-width: 720px;
+}
+
+.VPHomeHero .text {
+  max-width: 720px;
+  font-size: 44px;
+  line-height: 1.12;
+}
+
+.VPHomeHero .tagline {
+  max-width: 720px;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.VPHome .vp-doc {
+  max-width: 720px;
+}
+
+@media (max-width: 1100px) {
+  .VPNavBar.home .container > .content[data-v-9fd4d1dd] {
+    padding-left: 280px;
+  }
+}
+
+@media (max-width: 959px) {
+  .VPNavBar.home .container > .title[data-v-9fd4d1dd] {
+    padding-left: 12px;
+  }
+
+  .VPNavBar.home .container > .content[data-v-9fd4d1dd] {
+    padding: 0 12px 0 16px;
+  }
+
+  .VPHomeHero .VPHero {
+    padding-right: 24px;
+    padding-left: 24px;
   }
 }
 
 @media (max-width: 1100px) {
   .VPNavBar .container > .title[data-v-9fd4d1dd] {
-    width: 288px;
+    width: 280px;
     padding-left: 24px;
   }
 
   .VPNavBar .container > .content[data-v-9fd4d1dd] {
-    padding-left: 288px;
+    padding-left: 280px;
   }
 
   .VPNavBar .divider[data-v-9fd4d1dd] {
-    padding-left: 288px;
+    padding-left: 280px;
   }
 
   .VPSidebar[data-v-42c4c606] {
-    width: 288px;
-    padding-right: 24px;
-    padding-left: 24px;
+    width: 232px;
+    padding-right: 16px;
+    padding-left: 0;
   }
 
   .VPContent.has-sidebar {
-    padding-left: 288px;
+    padding-left: 280px;
   }
 
   .VPDoc[data-v-e6f2a212] {
-    padding-right: 32px;
-    padding-left: 32px;
+    padding-right: 24px;
+    padding-left: 0;
   }
 
   .VPDoc .container[data-v-e6f2a212] {
@@ -914,6 +1096,7 @@ textarea {
     width: 34px;
     padding: 0;
   }
+
 }
 
 @media (max-width: 959px) {
@@ -928,8 +1111,7 @@ textarea {
   .VPNavBar .container > .title[data-v-9fd4d1dd] {
     position: static;
     width: auto;
-    min-width: 0;
-    padding: 0 0 0 16px;
+    padding: 0;
   }
 
   .VPNavBar .container > .content[data-v-9fd4d1dd] {
@@ -968,7 +1150,7 @@ textarea {
   .VPSidebar[data-v-42c4c606] {
     top: 0;
     z-index: 60;
-    width: min(333px, calc(100vw - 64px));
+    width: min(295px, calc(100vw - 48px));
     height: 100vh;
     padding: 24px 24px 80px;
     box-shadow: var(--vp-c-shadow-3);
@@ -981,6 +1163,10 @@ textarea {
   .VPDoc[data-v-e6f2a212] {
     padding-top: 24px;
   }
+
+  .VPDoc > .container > .content {
+    padding-top: 0;
+  }
 }
 
 @media (max-width: 639px) {
@@ -990,12 +1176,6 @@ textarea {
 
   .VPNavBar .container > .title[data-v-9fd4d1dd] {
     padding-left: 12px;
-  }
-
-  .wiki-mark {
-    width: 22px;
-    height: 22px;
-    font-size: 12px;
   }
 
   .wiki-repo-label {

@@ -103,11 +103,100 @@ const pageById = new Map(pages.map((page) => [page.id, page]));
 const pageByFilename = new Map(
   pages.map((page) => [page.filename.replace(/\.md$/, ""), page]),
 );
-const primaryPages = [
-  ["01_overview", ["02_architecture", "03_getting-started"]],
-  ["04_evaluation-engine", ["05_metrics", "06_test-case-and-results"]],
-  ["07_tracing", ["08_integrations"]],
-  ["09_config-and-cli", ["10_datasets-and-synthesis"]],
+const sidebarGroups = [
+  {
+    text: "概览",
+    items: [
+      ["01_overview", "Overview", "安装与配置", "阅读路线"],
+      ["01_overview", "Overview", "核心概念", "核心概念"],
+      ["02_architecture", "Overview", "系统架构", "分层架构"],
+    ],
+  },
+  {
+    text: "核心评估系统",
+    items: [
+      ["06_test-case-and-results", "Core Evaluation System", "测试用例与数据结构", "测试用例模型"],
+      ["04_evaluation-engine", "Core Evaluation System", "评估执行", "evaluate-与-assert_test"],
+      ["06_test-case-and-results", "Core Evaluation System", "测试运行管理", "TestRun-生命周期"],
+      ["04_evaluation-engine", "Core Evaluation System", "缓存系统", "缓存、错误与超时"],
+    ],
+  },
+  {
+    text: "指标体系",
+    items: [
+      ["05_metrics", "Metrics System", "指标类型与基类", "指标模型与阈值"],
+      ["05_metrics", "Metrics System", "GEval 与自定义指标", "自定义指标与分类器"],
+      ["05_metrics", "Metrics System", "内置指标实现", "内置指标分类"],
+      ["05_metrics", "Metrics System", "指标执行流程", "LLM-as-a-Judge-流程"],
+    ],
+  },
+  {
+    text: "数据管理",
+    items: [
+      ["10_datasets-and-synthesis", "Data Management", "评估数据集", "数据集与-Golden"],
+      ["10_datasets-and-synthesis", "Data Management", "Golden 记录", "数据集与-Golden"],
+      ["10_datasets-and-synthesis", "Data Management", "合成数据生成", "测试数据合成"],
+      ["10_datasets-and-synthesis", "Data Management", "数据集操作与持久化", "Confident-AI-数据交互"],
+      ["08_integrations", "Data Management", "多模态与工具支持", "框架支持矩阵"],
+      ["11_engineering", "Data Management", "对话模拟器", "对话模拟器"],
+    ],
+  },
+  {
+    text: "追踪与可观测性",
+    items: [
+      ["07_tracing", "Tracing and Observability", "Trace Manager 与 Observer", "Trace-与-Span-模型"],
+      ["07_tracing", "Tracing and Observability", "Span 类型与层级", "Trace-与-Span-模型"],
+      ["08_integrations", "Tracing and Observability", "框架集成", "两种集成模式"],
+      ["07_tracing", "Tracing and Observability", "OpenTelemetry 集成", "OpenTelemetry-桥接"],
+      ["07_tracing", "Tracing and Observability", "追踪评估与指标", "在线评估与追踪上下文"],
+      ["07_tracing", "Tracing and Observability", "生产监控", "上报与本地检查"],
+    ],
+  },
+  {
+    text: "LLM 提供商集成",
+    items: [
+      ["08_integrations", "LLM Provider Integration", "模型抽象", "两种集成模式"],
+      ["03_getting-started", "LLM Provider Integration", "模型配置与初始化", "模型凭据与配置"],
+    ],
+  },
+  {
+    text: "CLI 与平台集成",
+    items: [
+      ["09_config-and-cli", "CLI and Platform Integration", "DeepEval CLI", "CLI-命令地图"],
+      ["09_config-and-cli", "CLI and Platform Integration", "Confident AI 平台", "pytest-插件"],
+      ["09_config-and-cli", "CLI and Platform Integration", "Pytest 插件", "pytest-插件"],
+    ],
+  },
+  {
+    text: "配置与设置",
+    items: [
+      ["09_config-and-cli", "Configuration and Settings", "项目配置", "配置体系"],
+      ["09_config-and-cli", "Configuration and Settings", "设置与环境变量", "关键环境变量"],
+      ["03_getting-started", "Configuration and Settings", "提供商配置管理", "模型凭据与配置"],
+      ["09_config-and-cli", "Configuration and Settings", "版本管理与遥测", "关键环境变量"],
+    ],
+  },
+  {
+    text: "高级功能",
+    items: [
+      ["11_engineering", "Advanced Features", "基准测试", "TypeScript、测试与发布"],
+      ["11_engineering", "Advanced Features", "提示词优化", "提示词优化"],
+      ["11_engineering", "Advanced Features", "提示词管理", "提示词优化"],
+      ["11_engineering", "Advanced Features", "Arena 模型比较", "提示词优化"],
+      ["11_engineering", "Advanced Features", "智能体编程技能", "TypeScript、测试与发布"],
+    ],
+  },
+  {
+    text: "开发与测试",
+    items: [
+      ["11_engineering", "Development and Testing", "运行测试", "CI-测试矩阵"],
+      ["11_engineering", "Development and Testing", "CI/CD 集成", "CI-测试矩阵"],
+    ],
+  },
+  {
+    text: "术语表",
+    link: "/wiki-index.html#术语表",
+  },
 ];
 
 function requirePage(id) {
@@ -116,35 +205,34 @@ function requirePage(id) {
   return page;
 }
 
-const sidebarItems = primaryPages.map(([id, children]) => {
-  const page = requirePage(id);
+const slugify = (value) => value
+  .normalize("NFKD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .replace(/[\u0000-\u001f]/g, "")
+  .replace(/[\s~`!@#$%^&*()\-_+=[\]{}|\\;:"'“”‘’<>,.?/]+/g, "-")
+  .replace(/^-+|-+$/g, "")
+  .replace(/^(\d)/, "_$1")
+  .toLowerCase()
+  .replace(/-{2,}/g, "-");
+
+const sidebarItems = sidebarGroups.map((group) => {
+  if (group.link) return group;
   return {
-    text: page.title,
-    link: "/" + page.filename.replace(/\.md$/, ".html"),
-    items: children.map((childId) => {
-      const child = requirePage(childId);
+    text: group.text,
+    items: group.items.map(([id, englishTitle, title, anchor]) => {
+      const page = requirePage(id);
+      const link = `/${page.filename.replace(/\.md$/, ".html")}#${slugify(anchor)}`;
       return {
-        text: child.title,
-        link: "/" + child.filename.replace(/\.md$/, ".html"),
+        text: `${title}\n<small>${englishTitle}</small>`,
+        link,
       };
     }),
   };
 });
 
-const includedPages = new Set(primaryPages.flatMap(([id, children]) => [id, ...children]));
-const remainingPages = pages
-  .filter((page) => !includedPages.has(page.filename.replace(/\.md$/, "")))
-  .map((page) => ({
-    text: page.title,
-    link: "/" + page.filename.replace(/\.md$/, ".html"),
-  }));
-
 const sidebarSource = `export const wikiSidebar: DefaultTheme.SidebarItem[] = ${JSON.stringify(
   [
-    { text: "Wiki 首页", link: "/" },
-    { text: "文档导航", link: "/wiki-index.html" },
     ...sidebarItems,
-    ...remainingPages,
   ],
   null,
   2,
