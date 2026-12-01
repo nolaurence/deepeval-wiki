@@ -27,9 +27,6 @@ function observeLinks() {
 
 onMounted(() => {
   observeLinks();
-  document.querySelector(".wiki-refresh-dismiss")?.addEventListener("click", () => {
-    document.querySelector(".wiki-refresh-card")?.remove();
-  });
 });
 onUnmounted(() => observer?.disconnect());
 
@@ -98,15 +95,6 @@ const navActions = computed(() => [
     <template #sidebar-nav-before>
       <p class="wiki-index-meta">
         最后索引：2026-11-26（<a :href="`${sourceRepository}/commit/${sourceCommit}`" target="_blank" rel="noopener noreferrer"><code>{{ sourceCommit.slice(0, 7) }}</code></a>）
-      </p>
-      <div class="wiki-refresh-card">
-        <button class="wiki-refresh-dismiss" type="button" aria-label="关闭提示">×</button>
-        <p class="wiki-refresh-title">更新此 Wiki</p>
-        <p class="wiki-refresh-copy">本 Wiki 已于最近更新，请等待 2 天后再更新。</p>
-      </div>
-      <div class="wiki-sidebar-spacer"></div>
-      <p class="wiki-index-meta wiki-index-footer">
-        <a :href="wikiRepository" target="_blank" rel="noopener noreferrer">查看 Wiki 源仓库</a>
       </p>
     </template>
 

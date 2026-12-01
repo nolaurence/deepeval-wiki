@@ -99,41 +99,60 @@ for (const block of pageBlocks) {
   pages.push({ id, title, filename, description });
 }
 
-const groups = [
-  { text: "开始使用", items: ["01_overview", "02_architecture", "03_getting-started"] },
-  { text: "核心机制", items: ["04_evaluation-engine", "05_metrics", "06_test-case-and-results"] },
-  { text: "集成与数据", items: ["07_tracing", "08_integrations", "09_config-and-cli", "10_datasets-and-synthesis"] },
-  { text: "工程化", items: ["11_engineering"] },
-];
-
 const pageById = new Map(pages.map((page) => [page.id, page]));
 const pageByFilename = new Map(
   pages.map((page) => [page.filename.replace(/\.md$/, ""), page]),
 );
-const sidebar = groups
-  .map((group) => {
-    const items = group.items
-      .map((id) => pageById.get(id) ?? pageByFilename.get(id))
-      .filter(Boolean)
-      .map((page) => `{ text: ${JSON.stringify(page.title)}, link: "/${page.filename.replace(/\.md$/, ".html")}" }`)
-      .join(",\n          ");
-    return `{
-          text: ${JSON.stringify(group.text)},
-          collapsed: false,
-          items: [
-          ${items}
-          ]
-        }`;
-  })
-  .join(",\n        ");
+const primaryPages = [
+  ["01_overview", ["02_architecture", "03_getting-started"]],
+  ["04_evaluation-engine", ["05_metrics", "06_test-case-and-results"]],
+  ["07_tracing", ["08_integrations"]],
+  ["09_config-and-cli", ["10_datasets-and-synthesis"]],
+];
+
+function requirePage(id) {
+  const page = pageById.get(id) ?? pageByFilename.get(id);
+  if (!page) throw new Error(`Sidebar page ${id} was not found in toc.yaml`);
+  return page;
+}
+
+const sidebarItems = primaryPages.map(([id, children]) => {
+  const page = requirePage(id);
+  return {
+    text: page.title,
+    link: "/" + page.filename.replace(/\.md$/, ".html"),
+    items: children.map((childId) => {
+      const child = requirePage(childId);
+      return {
+        text: child.title,
+        link: "/" + child.filename.replace(/\.md$/, ".html"),
+      };
+    }),
+  };
+});
+
+const includedPages = new Set(primaryPages.flatMap(([id, children]) => [id, ...children]));
+const remainingPages = pages
+  .filter((page) => !includedPages.has(page.filename.replace(/\.md$/, "")))
+  .map((page) => ({
+    text: page.title,
+    link: "/" + page.filename.replace(/\.md$/, ".html"),
+  }));
+
+const sidebarSource = `export const wikiSidebar: DefaultTheme.SidebarItem[] = ${JSON.stringify(
+  [
+    { text: "Wiki 首页", link: "/" },
+    { text: "文档导航", link: "/wiki-index.html" },
+    ...sidebarItems,
+    ...remainingPages,
+  ],
+  null,
+  2,
+)};`;
 
 const navigationSource = `import type { DefaultTheme } from "vitepress";
 
-export const wikiSidebar: DefaultTheme.SidebarItem[] = [
-  { text: "Wiki 首页", link: "/" },
-  { text: "文档导航", link: "/wiki-index.html" },
-  ${sidebar}
-];
+${sidebarSource}
 `;
 
 await writeFile(
@@ -146,9 +165,5 @@ await writeFile(
   navigationSource,
   "utf8",
 );
-
-if (sidebar.includes("items: [\n          ]")) {
-  throw new Error("One or more navigation groups are empty");
-}
 
 console.log(`Synced ${pages.length} wiki pages from content/ into the VitePress site.`);

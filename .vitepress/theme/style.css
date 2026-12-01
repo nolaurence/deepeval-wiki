@@ -277,7 +277,8 @@ textarea {
   width: 333px;
   max-width: 100%;
   height: calc(100vh - var(--vp-nav-height));
-  padding: 27px 45px 80px;
+  padding: 24px 16px 32px 45px;
+  overflow: hidden;
   border-right: 0;
   background: var(--vp-sidebar-bg-color);
 }
@@ -293,13 +294,16 @@ textarea {
   min-height: 0;
   overflow-y: auto;
   padding-right: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--vp-c-border) transparent;
 }
 
 .wiki-index-meta {
-  margin: 0 8px 20px;
+  margin: 0 0 16px;
+  padding: 0 8px;
   color: var(--vp-c-text-3);
   font-size: 12px;
-  line-height: 19px;
+  line-height: 16px;
 }
 
 .wiki-index-meta a {
@@ -313,52 +317,6 @@ textarea {
 
 .wiki-index-meta code {
   font-size: 11px;
-}
-
-.wiki-refresh-card {
-  position: relative;
-  margin: 0 8px 24px;
-  padding: 12px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 6px;
-  background: var(--vp-c-bg-soft);
-}
-
-.wiki-refresh-dismiss {
-  position: absolute;
-  top: 5px;
-  right: 6px;
-  width: 20px;
-  height: 20px;
-  color: var(--vp-c-text-3);
-  cursor: pointer;
-  font-size: 16px;
-  line-height: 18px;
-}
-
-.wiki-refresh-title {
-  margin: 0;
-  color: var(--vp-c-text-1);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 20px;
-}
-
-.wiki-refresh-copy {
-  margin: 6px 10px 0 0;
-  color: var(--vp-c-text-3);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 18px;
-}
-
-.wiki-sidebar-spacer {
-  flex: 1;
-  min-height: 40px;
-}
-
-.wiki-index-footer {
-  margin-bottom: 0;
 }
 
 .wiki-page-status {
@@ -384,47 +342,43 @@ textarea {
 }
 
 .VPSidebar .group + .group {
-  margin-top: 20px;
+  margin-top: 4px;
 }
 
 .VPSidebar .VPSidebarItem.level-0 {
-  padding-bottom: 2px;
+  padding-bottom: 0;
 }
 
-.VPSidebar .VPSidebarItem.level-0 > .item {
-  min-height: 30px;
-  margin-bottom: 4px;
-  padding: 0 8px;
-  border-radius: 5px;
+.VPSidebar .VPSidebarItem.level-0 > .item,
+.VPSidebar .VPSidebarItem.level-1 > .item {
+  min-height: 32px;
+  padding: 0;
+  border-radius: 4px;
 }
 
 .VPSidebar .VPSidebarItem.level-0 > .item > .text,
-.VPSidebar .VPSidebarItem.level-0 > .item > .link > .text {
-  padding: 5px 0;
+.VPSidebar .VPSidebarItem.level-0 > .item > .link > .text,
+.VPSidebar .VPSidebarItem.level-1 > .item > .link > .text {
+  padding: 6px 8px;
   color: var(--vp-c-text-1);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 20px;
   letter-spacing: 0;
   text-transform: none;
 }
 
+.VPSidebar .VPSidebarItem.level-0,
 .VPSidebar .VPSidebarItem.level-1,
 .VPSidebar .VPSidebarItem.level-2 {
-  margin: 1px 0;
-}
-
-.VPSidebar .VPSidebarItem.level-1 > .item,
-.VPSidebar .VPSidebarItem.level-2 > .item {
-  min-height: 32px;
-  padding: 0 8px;
-  border-radius: 5px;
+  margin: 0;
 }
 
 .VPSidebar .VPSidebarItem.level-1 .text,
-.VPSidebar .VPSidebarItem.level-2 .text {
+.VPSidebar .VPSidebarItem.level-2 .text,
+.VPSidebar .VPSidebarItem.level-3 .text {
   padding: 6px 0;
-  color: var(--wiki-sidebar-muted);
+  color: var(--vp-c-text-3);
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
@@ -436,35 +390,28 @@ textarea {
   display: none;
 }
 
+.VPSidebar .VPSidebarItem.level-0.is-active > .item,
 .VPSidebar .VPSidebarItem.level-1.is-active > .item,
-.VPSidebar .VPSidebarItem.level-2.is-active > .item,
-.VPSidebar .VPSidebarItem.level-0.is-active > .item {
+.VPSidebar .VPSidebarItem.level-2.is-active > .item {
   background: var(--wiki-sidebar-active);
 }
 
+.VPSidebar .VPSidebarItem.level-0.is-active > .item > .link > .text,
 .VPSidebar .VPSidebarItem.level-1.is-active > .item > .link > .text,
 .VPSidebar .VPSidebarItem.level-2.is-active > .item > .link > .text,
-.VPSidebar .VPSidebarItem.level-0.is-active > .item > .link > .text,
+.VPSidebar .VPSidebarItem.level-3.is-active > .item > .link > .text,
 .VPSidebar .VPSidebarItem.level-1.is-link > .item > .link:hover .text,
 .VPSidebar .VPSidebarItem.level-2.is-link > .item > .link:hover .text {
   color: var(--vp-c-text-1) !important;
 }
 
-.VPSidebar .VPSidebarItem.level-0:not(.is-link) > .item > .text {
-  color: var(--wiki-sidebar-group);
-  font-size: 14px;
-  font-weight: 500;
-}
-
 .VPSidebar .VPSidebarItem .items {
   border-left: 0;
-  padding-left: 0;
+  padding-left: 12px;
 }
 
 .VPSidebar .VPSidebarItem .caret {
-  width: 24px;
-  height: 24px;
-  margin-right: 3px;
+  display: none;
 }
 
 .VPContent.has-sidebar {
